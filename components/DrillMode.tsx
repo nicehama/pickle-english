@@ -115,7 +115,7 @@ function DrillRunner({ drillId, onExit }: { drillId: string; onExit: () => void 
 
   if (done) {
     return (
-      <div className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-paper px-6 text-center">
+      <div className="fixed inset-0 z-40 !mt-0 flex flex-col items-center justify-center bg-paper px-6 text-center">
         <div className="animate-pop text-6xl">🏅</div>
         <h2 className="mt-4 text-2xl font-black">패턴 클리어!</h2>
         <p className="mt-1 text-sm font-semibold text-ink/50">
@@ -150,7 +150,7 @@ function DrillRunner({ drillId, onExit }: { drillId: string; onExit: () => void 
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col bg-paper">
+    <div className="fixed inset-0 z-40 !mt-0 flex flex-col bg-paper">
       <header className="border-b border-black/5 bg-paper/90 px-4 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-2xl items-center gap-3">
           <button onClick={onExit} aria-label="닫기" className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.06] text-ink/50">

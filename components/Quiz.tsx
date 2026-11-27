@@ -150,7 +150,7 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
 
   if (!q) {
     return (
-      <div className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-paper px-6 text-center">
+      <div className="fixed inset-0 z-40 !mt-0 flex flex-col items-center justify-center gap-4 bg-paper px-6 text-center">
         <div className="text-5xl">🎉</div>
         <p className="text-lg font-extrabold">오늘 복습할 카드가 없어요</p>
         <p className="text-sm text-ink/50">학습 탭에서 유닛을 풀면 복습 카드가 자동으로 쌓입니다.</p>
@@ -169,7 +169,7 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
   if (phase === "done") {
     const acc = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
     return (
-      <div className="fixed inset-0 z-40 flex flex-col bg-paper">
+      <div className="fixed inset-0 z-40 !mt-0 flex flex-col bg-paper">
         <div className="flex-1 overflow-y-auto px-5 pb-32 pt-10">
           <div className="mx-auto max-w-xl text-center">
             <div className="mx-auto mb-4 flex h-24 w-24 animate-pop items-center justify-center rounded-full bg-brand-100 text-5xl">
@@ -209,7 +209,7 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col bg-paper">
+    <div className="fixed inset-0 z-40 !mt-0 flex flex-col bg-paper">
       <header className="sticky top-0 z-10 border-b border-black/5 bg-paper/90 backdrop-blur">
         <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3">
           <button onClick={onExit} aria-label="닫기" className="flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.06] text-ink/50">

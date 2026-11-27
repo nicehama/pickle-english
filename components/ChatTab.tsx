@@ -210,7 +210,7 @@ function ChatRoom({ scenarioId, onExit }: { scenarioId: string; onExit: () => vo
   const missionDone = missions.length;
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col bg-paper">
+    <div className="fixed inset-0 z-40 !mt-0 flex flex-col bg-paper">
       <header className="border-b border-black/5 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-2.5">
           <button onClick={onExit} aria-label="닫기" className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-black/[0.06] text-ink/50">
