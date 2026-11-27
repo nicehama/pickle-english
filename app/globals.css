@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/inter-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/inter-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/inter-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/inter-900.woff2") format("woff2");
+}
+
+:root {
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 100% -10%, #e8f8ec 0%, transparent 60%),
+    radial-gradient(900px 500px at 0% 0%, #f1ecff 0%, transparent 55%),
+    #f6f7f3;
+  color: #141a17;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 모바일에서 주소창 흔들림 없이 한 손 조작이 편하도록 */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #d6f5da;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl bg-white/90 border border-black/5 shadow-card backdrop-blur;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl font-bold transition-all duration-100 select-none;
+    @apply disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-key {
+    @apply btn border-b-4 active:border-b-0 active:translate-y-[3px];
+  }
+
+  .btn-primary {
+    @apply btn-key bg-brand-500 text-white border-brand-700 hover:bg-brand-500/95;
+  }
+
+  .btn-ai {
+    @apply btn-key bg-ai-500 text-white border-ai-600 hover:bg-ai-500/95;
+  }
+
+  .btn-ghost {
+    @apply btn border border-black/10 bg-white text-ink/80 hover:bg-black/[0.03];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold;
+  }
+
+  .option {
+    @apply w-full min-h-[56px] rounded-2xl border-2 border-black/10 bg-white px-4 py-3 text-left text-[15px] font-semibold transition-all;
+    @apply hover:border-brand-300 hover:bg-brand-50/40;
+  }
+
+  .option-selected {
+    @apply border-brand-500 bg-brand-50 text-brand-700;
+  }
+
+  .option-correct {
+    @apply border-brand-500 bg-brand-50 text-brand-700;
+  }
+
+  .option-wrong {
+    @apply border-coral-500 bg-coral-50 text-coral-600;
+  }
+
+  .tile {
+    @apply min-h-[44px] rounded-xl border border-black/10 bg-white px-3 py-2 text-[15px] font-semibold shadow-[0_2px_0_rgba(20,26,23,0.12)] active:translate-y-[2px] active:shadow-none;
+  }
+
+  .tile-used {
+    @apply opacity-30 pointer-events-none;
+  }
+
+  .tabbtn {
+    @apply flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-bold text-ink/45;
+  }
+
+  .tabbtn-active {
+    @apply text-brand-700;
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: calc(var(--safe-bottom) + 4.75rem);
+  }
+  .bottom-safe {
+    padding-bottom: var(--safe-bottom);
+  }
+  .thumb-zone {
+    box-shadow: 0 -8px 24px -18px rgba(20, 26, 23, 0.45);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
