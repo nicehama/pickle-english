@@ -256,7 +256,7 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
                                 : "border-black/20 text-ink/20"
                             }`}
                           >
-                            {selected ?? "____"}
+                            {selected ?? "\u00A0"}
                           </span>
                         )}
                       </span>

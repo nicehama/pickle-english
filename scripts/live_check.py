@@ -25,11 +25,14 @@ def run():
         watch(page)
         page.goto(BASE, wait_until="networkidle")
         page.wait_for_timeout(1200)
+        page.mouse.move(2, 2)
         page.screenshot(path=f"{OUT}/live-390-01-learn.png", full_page=True)
 
         # 학습 퀴즈: 정답 선택 → 해설
         page.locator('button:has-text("시작하기")').first.click()
-        page.wait_for_timeout(500)
+        page.wait_for_timeout(600)
+        page.mouse.move(2, 2)
+        page.wait_for_timeout(300)
         page.screenshot(path=f"{OUT}/live-390-02-quiz.png", full_page=True)
         opts = page.locator("button.option")
         count = opts.count()
@@ -42,6 +45,7 @@ def run():
                 break
         page.get_by_role("button", name="확인").click()
         page.wait_for_timeout(500)
+        page.mouse.move(2, 2)
         body = page.inner_text("body")
         assert "정답이에요" in body and "뉘앙스 해설" in body, "quiz feedback/nuance missing"
         page.screenshot(path=f"{OUT}/live-390-03-quiz-nuance.png", full_page=True)
