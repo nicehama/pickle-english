@@ -149,7 +149,7 @@ export function correctDemo(text: string, scenarioId?: string): CorrectionResult
 
   const natural = buildNatural(work, scenarioId, original);
   if (!points.length) {
-    points.push("문장 구조가 자연스럽습니다. 핵심 단어를 조금 더 또렷하게 발음해 보세요.");
+    points.push("문법 오류는 없습니다. 강세와 끊어 읽기만 다듬으면 원어민처럼 들립니다.");
   }
 
   return {
@@ -222,16 +222,31 @@ export function demoReply(
   const idx = Math.min(userTurnCount, scenario.beats.length - 1);
   let ai =
     userTurnCount < scenario.beats.length ? scenario.beats[idx].ai : scenario.closings[userTurnCount % scenario.closings.length];
-  const ko = userTurnCount < scenario.beats.length ? scenario.beats[idx].ko : "그 밖에 더 필요한 게 있으신가요?";
+  const koBase = userTurnCount < scenario.beats.length ? scenario.beats[idx].ko : "그 밖에 더 필요한 게 있으신가요?";
+  let koOut = koBase;
 
   if (scenario.id === "cafe" && userText) {
     const m = /\b(iced\s+)?(americano|latte|cappuccino|mocha|espresso|tea|coffee|smoothie|juice)\b/i.exec(userText);
     if (m) {
-      const drink = `${m[1] ? "iced " : ""}${m[2].toLowerCase()}`;
+      const name = m[2].toLowerCase();
+      const drink = `${m[1] ? "iced " : ""}${name}`;
       ai = ai.replace(/iced Americano/g, drink).replace(/\bAmericano\b/g, drink);
+      const koName: Record<string, string> = {
+        americano: "아메리카노",
+        latte: "라떼",
+        cappuccino: "카푸치노",
+        mocha: "모카",
+        espresso: "에스프레소",
+        tea: "차",
+        coffee: "커피",
+        smoothie: "스무디",
+        juice: "주스",
+      };
+      const koDrink = `${m[1] ? "아이스 " : ""}${koName[name] ?? "음료"}`;
+      koOut = koOut.replace(/아이스 아메리카노/g, koDrink).replace(/아메리카노/g, koName[name] ?? "음료");
     }
   }
-  return { ai, ko };
+  return { ai, ko: koOut };
 }
 
 export function currentHint(scenario: Scenario, userTurnCount: number): string {
