@@ -219,7 +219,18 @@ export function demoReply(
   userTurnCount: number,
   userText?: string
 ): { ai: string; ko: string } {
-  const idx = Math.min(userTurnCount, scenario.beats.length - 1);
+  let idx = Math.min(userTurnCount, scenario.beats.length - 1);
+  const said = (userText ?? "").toLowerCase();
+  // 이미 답한 질문은 건너뛰어 대화가 자연스럽게 이어지게 합니다.
+  const alreadyAnswered = (i: number) => {
+    const line = scenario.beats[i]?.ai.toLowerCase() ?? "";
+    if (scenario.id !== "cafe") return false;
+    if (line.includes("how would you like to pay") && /\b(card|cash|pay|paying)\b/.test(said)) return true;
+    if (line.includes("for here or to go") && /(to go|takeaway|for here)/.test(said)) return true;
+    if (line.includes("milk or syrup") && /(no milk|without milk|no syrup|less ice|milk|syrup)/.test(said)) return true;
+    return false;
+  };
+  if (alreadyAnswered(idx) && idx + 1 < scenario.beats.length) idx += 1;
   let ai =
     userTurnCount < scenario.beats.length ? scenario.beats[idx].ai : scenario.closings[userTurnCount % scenario.closings.length];
   const koBase = userTurnCount < scenario.beats.length ? scenario.beats[idx].ko : "그 밖에 더 필요한 게 있으신가요?";
