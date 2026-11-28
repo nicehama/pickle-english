@@ -57,7 +57,7 @@ export default function AppShell() {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3">
         <div className="animate-floaty text-5xl">🦛</div>
-        <p className="text-sm font-black text-ink/40">말하마 불러오는 중…</p>
+        <p className="text-sm font-black text-ink/40">영어하마 불러오는 중…</p>
       </div>
     );
   }
@@ -80,8 +80,8 @@ export default function AppShell() {
         <div className="flex items-center gap-2 px-2">
           <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-500 text-xl">🦛</span>
           <div>
-            <p className="text-[15px] font-black leading-none">말하마</p>
-            <p className="text-[10px] font-bold text-ink/35">PICKLE ENGLISH</p>
+            <p className="text-[15px] font-black leading-none">영어하마</p>
+            <p className="text-[10px] font-bold tracking-[0.08em] text-ink/35">ENGLISH HAMA</p>
           </div>
         </div>
 
@@ -127,7 +127,7 @@ export default function AppShell() {
       <header className="sticky top-0 z-20 border-b border-black/5 bg-paper/85 backdrop-blur md:hidden">
         <div className="flex items-center gap-2 px-4 py-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500 text-base">🦛</span>
-          <p className="flex-1 text-[14px] font-black">말하마</p>
+          <p className="flex-1 text-[14px] font-black">영어하마</p>
           <span className="chip bg-coral-50 text-coral-600">🔥 {streak}</span>
           <span className="chip bg-sun-50 text-sun-600">⚡ {xp}</span>
         </div>

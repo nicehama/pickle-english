@@ -32,7 +32,7 @@ export default function LearnTab({ onStartUnit }: { onStartUnit: (unitId: string
           <div className="absolute -right-6 -top-8 text-[110px] opacity-15" aria-hidden>
             🦛
           </div>
-          <p className="text-[11px] font-black tracking-wide text-white/70">PICKLE ENGLISH · 말하마</p>
+          <p className="text-[11px] font-black tracking-wide text-white/70">ENGLISH HAMA · 영어하마</p>
           <h1 className="mt-1 text-[22px] font-black leading-tight">
             오늘 5분, 입이 트이는 영어
           </h1>
