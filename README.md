@@ -69,4 +69,5 @@ npm run build && npm start
 ## 검증 메모
 
 - 모바일(390×844)·데스크톱(1440×900) 라이브 검증: 학습 퀴즈 해설, AI 회화 교정 카드·미션 클리어, 새로고침 후 XP 유지, 콘솔 에러 0건.
+- 2026-11-29 핑크·소리 점검(`scripts/check_pink_sound.py`, `scripts/live_check_pink_sound.py`): 라이브 `/api/tts?text=Hello&lang=en` → 200 · `audio/mpeg` · 6.9KB(`x-tts-source: google`), 189자 긴 문장 → 107KB(청크 병합), 퀴즈·AI 회화에서 `HTMLAudioElement.currentTime` 진행 확인(무음 아님), 핑크 `rgb(235,46,103)` · 정답 초록 `rgb(31,168,92)` · 오답 코럴 확인, 콘솔 에러 0건.
 - 화면 오류 수집: `lib/errorMonitor.ts`가 `console.error`·`window.onerror`·`unhandledrejection`을 `window.__APP_ERRORS`에 남깁니다(화면에는 노출되지 않음).
