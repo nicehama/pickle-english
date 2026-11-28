@@ -5,7 +5,8 @@ import { QUESTION_MAP, UNIT_MAP, type Question } from "@/lib/data/units";
 import { GRADE_META, type Grade } from "@/lib/srs";
 import { diffSpoken, normalize, shuffle } from "@/lib/text";
 import { useEnglish, levelInfo } from "@/lib/store";
-import { useRecognition } from "@/lib/speech";
+import { prefetchSpeech, useRecognition } from "@/lib/speech";
+import { setSfxMuted, sfxComplete, sfxCombo, sfxCorrect, sfxWrong } from "@/lib/sfx";
 import { Progress, SpeakButton, SpeedToggle, Toast } from "./ui";
 
 interface QuizProps {
@@ -44,7 +45,13 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
   const combo = useEnglish((s) => s.combo);
   const hearts = useEnglish((s) => s.hearts);
   const xp = useEnglish((s) => s.xp);
+  const setSettings = useEnglish((s) => s.setSettings);
+  const sfxOn = useEnglish((s) => s.settings.sfx !== false);
   const rec = useRecognition();
+
+  useEffect(() => {
+    setSfxMuted(!sfxOn);
+  }, [sfxOn]);
 
   const qid = list[idx];
   const q = qid ? QUESTION_MAP[qid] : undefined;
@@ -62,6 +69,11 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
     setTyped("");
     setTyping(false);
   }, [qid, idx]);
+
+  // 지금 문항의 문장 오디오를 미리 받아 두면 '듣기' 첫 탭이 바로 재생됩니다.
+  useEffect(() => {
+    if (q?.sentence) prefetchSpeech(q.sentence);
+  }, [q?.id, q?.sentence]);
 
   useEffect(() => {
     if (toast) {
@@ -83,6 +95,12 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
     }
     setPhase("answered");
     setIsCorrect(ok);
+    if (ok) {
+      if (combo + 1 >= 3) sfxCombo();
+      else sfxCorrect();
+    } else {
+      sfxWrong();
+    }
     setStats((s) => {
       const nextCombo = ok ? s.combo + 1 : 0;
       return {
@@ -114,6 +132,7 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
   const next = useCallback(() => {
     if (idx + 1 >= list.length) {
       setPhase("done");
+      sfxComplete();
       return;
     }
     setIdx((i) => i + 1);
@@ -222,6 +241,17 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
             </p>
           </div>
           <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSettings({ sfx: !sfxOn })}
+              aria-label={sfxOn ? "효과음 끄기" : "효과음 켜기"}
+              title={sfxOn ? "효과음 켜짐" : "효과음 꺼짐"}
+              className={`flex h-7 w-7 items-center justify-center rounded-full text-[12px] ${
+                sfxOn ? "bg-brand-50 text-brand-700" : "bg-black/[0.06] text-ink/35"
+              }`}
+            >
+              {sfxOn ? "🔔" : "🔕"}
+            </button>
             <span className="chip bg-coral-50 text-coral-600">❤️ {hearts}</span>
             <span className="chip bg-sun-50 text-sun-600">🔥 {combo}</span>
           </div>
@@ -249,7 +279,7 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
                             className={`mx-1 inline-block min-w-[64px] border-b-[3px] text-center ${
                               phase === "answered"
                                 ? isCorrect
-                                  ? "border-brand-500 text-brand-600"
+                                  ? "border-ok-500 text-ok-600"
                                   : "border-coral-500 text-coral-600"
                                 : selected
                                 ? "border-brand-500 text-brand-600"
@@ -266,7 +296,7 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
                   <span className="text-ink/25">단어를 조립해 문장을 완성하세요</span>
                 )}
               </p>
-              <SpeakButton text={q.sentence} rate={rate} label="문장" />
+              <SpeakButton text={q.sentence} rate={rate} label="문장" prefetch />
             </div>
             {hintShown && (
               <p className="mt-3 rounded-xl bg-sun-50 px-3 py-2 text-xs font-bold text-sun-600">
@@ -333,8 +363,8 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
 
           {phase === "answered" && (
             <div className="space-y-3 animate-pop">
-              <div className={`rounded-2xl px-4 py-3 ${isCorrect ? "bg-brand-50" : "bg-coral-50"}`}>
-                <p className={`text-sm font-black ${isCorrect ? "text-brand-700" : "text-coral-600"}`}>
+              <div className={`rounded-2xl px-4 py-3 ${isCorrect ? "bg-ok-50" : "bg-coral-50"}`}>
+                <p className={`text-sm font-black ${isCorrect ? "text-ok-700" : "text-coral-600"}`}>
                   {isCorrect ? "정답이에요! +10 XP" : "아쉬워요 — 정답은 아래 문장이에요"}
                 </p>
                 <p className="mt-1 text-[15px] font-extrabold text-ink">{q.sentence}</p>
@@ -359,11 +389,11 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
               </div>
 
               <div className="card p-4">
-                <div className="flex items-center justify-between">
-                  <p className="text-[11px] font-black tracking-wide text-ink/40">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="min-w-0 flex-1 text-[11px] font-black leading-snug tracking-wide text-ink/40">
                     리스닝 · 쉐도잉 <span className="text-ink/25">— 따라 말하면 단어별로 채점해요</span>
                   </p>
-                  <span className="chip bg-brand-50 text-brand-700">오늘 말한 문장 {spokenToday.count}</span>
+                  <span className="chip flex-none whitespace-nowrap bg-brand-50 text-brand-700">오늘 말한 문장 {spokenToday.count}</span>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <SpeakButton text={q.sentence} rate={rate} label="듣기" />
@@ -409,13 +439,13 @@ export default function Quiz({ ids, mode = "unit", title, onExit, onGoReview }: 
                   <div className="mt-3 rounded-xl bg-black/[0.03] p-3">
                     <div className="flex items-center justify-between">
                       <p className="text-[11px] font-black text-ink/40">발화 비교</p>
-                      <span className={`chip ${diff.score >= 90 ? "bg-brand-50 text-brand-700" : diff.score >= 60 ? "bg-sun-50 text-sun-600" : "bg-coral-50 text-coral-600"}`}>
+                      <span className={`chip ${diff.score >= 90 ? "bg-ok-50 text-ok-700" : diff.score >= 60 ? "bg-sun-50 text-sun-600" : "bg-coral-50 text-coral-600"}`}>
                         일치 {diff.score}%
                       </span>
                     </div>
                     <p className="mt-2 flex flex-wrap gap-1">
                       {diff.target.map((w, i) => (
-                        <span key={i} className={`rounded-md px-1.5 py-0.5 text-[13px] font-bold ${w.matched ? "bg-brand-100 text-brand-700" : "bg-sun-100 text-sun-600"}`}>
+                        <span key={i} className={`rounded-md px-1.5 py-0.5 text-[13px] font-bold ${w.matched ? "bg-ok-100 text-ok-700" : "bg-sun-100 text-sun-600"}`}>
                           {w.word}
                         </span>
                       ))}

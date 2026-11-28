@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useEnglish, levelInfo, totalMastered } from "@/lib/store";
 import { todayKey } from "@/lib/text";
-import { SpeedToggle } from "./ui";
+import { SpeakButton, SpeedToggle } from "./ui";
 
 export default function ProfileTab() {
   const s = useEnglish();
@@ -23,7 +23,7 @@ export default function ProfileTab() {
   return (
     <div className="space-y-4">
       <div className="card overflow-hidden">
-        <div className="bg-gradient-to-br from-ink to-[#24302A] px-5 py-6 text-white">
+        <div className="bg-gradient-to-br from-ink to-[#3A1B28] px-5 py-6 text-white">
           <div className="flex items-center gap-4">
             <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-white/10 text-3xl">{s.streakCount >= 3 ? "🦛" : "🌱"}</div>
             <div className="flex-1">
@@ -88,6 +88,19 @@ export default function ProfileTab() {
             on={s.settings.autoPlay}
             onChange={(v) => s.setSettings({ autoPlay: v })}
           />
+          <Toggle
+            label="효과음"
+            desc="정답·콤보·완료 순간의 짧은 소리"
+            on={s.settings.sfx !== false}
+            onChange={(v) => s.setSettings({ sfx: v })}
+          />
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-[12.5px] font-bold">소리 테스트</p>
+              <p className="text-[10.5px] font-semibold text-ink/35">소리가 안 들리면 이 버튼으로 확인하세요</p>
+            </div>
+            <SpeakButton text="Hi, this is a sound test. Can you hear me?" label="테스트" prefetch />
+          </div>
           <Toggle
             label="한국어 자막 표시"
             desc="AI 회화에서 해석을 함께 봅니다"

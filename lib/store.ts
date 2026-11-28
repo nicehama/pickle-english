@@ -33,6 +33,8 @@ export interface Settings {
   rate: number;
   subtitles: boolean;
   autoPlay: boolean;
+  /** 정답·콤보 효과음 (undefined는 켜짐으로 봅니다) */
+  sfx?: boolean;
 }
 
 interface EnglishState {
@@ -88,7 +90,7 @@ const initialState = {
   spoken: initialSpoken,
   drills: {} as Record<string, { cleared: string[]; best: number }>,
   scenarios: {} as Record<string, ScenarioSession>,
-  settings: { rate: 1, subtitles: true, autoPlay: true } as Settings,
+  settings: { rate: 1, subtitles: true, autoPlay: true, sfx: true } as Settings,
 };
 
 function touchedStreak(state: { lastStudyDate: string | null; streakCount: number; studyDates: string[] }) {

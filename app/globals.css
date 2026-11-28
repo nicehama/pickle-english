@@ -56,10 +56,10 @@ body {
 
 body {
   background:
-    radial-gradient(1200px 600px at 100% -10%, #e8f8ec 0%, transparent 60%),
-    radial-gradient(900px 500px at 0% 0%, #f1ecff 0%, transparent 55%),
-    #f6f7f3;
-  color: #141a17;
+    radial-gradient(1200px 600px at 100% -10%, #fde7ee 0%, transparent 60%),
+    radial-gradient(900px 500px at 0% 0%, #f9e9f3 0%, transparent 55%),
+    #fbf7f8;
+  color: #1a1418;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -70,7 +70,7 @@ body {
 }
 
 ::selection {
-  background: #d6f5da;
+  background: #f9c6d6;
 }
 
 @layer components {
@@ -113,7 +113,7 @@ body {
   }
 
   .option-correct {
-    @apply border-brand-500 bg-brand-50 text-brand-700;
+    @apply border-ok-500 bg-ok-50 text-ok-700;
   }
 
   .option-wrong {
@@ -121,7 +121,7 @@ body {
   }
 
   .tile {
-    @apply min-h-[44px] rounded-xl border border-black/10 bg-white px-3 py-2 text-[15px] font-semibold shadow-[0_2px_0_rgba(20,26,23,0.12)] active:translate-y-[2px] active:shadow-none;
+    @apply min-h-[44px] rounded-xl border border-black/10 bg-white px-3 py-2 text-[15px] font-semibold shadow-[0_2px_0_rgba(26,20,24,0.12)] active:translate-y-[2px] active:shadow-none;
   }
 
   .tile-used {
@@ -145,7 +145,7 @@ body {
     padding-bottom: var(--safe-bottom);
   }
   .thumb-zone {
-    box-shadow: 0 -8px 24px -18px rgba(20, 26, 23, 0.45);
+    box-shadow: 0 -8px 24px -18px rgba(26, 20, 24, 0.45);
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;

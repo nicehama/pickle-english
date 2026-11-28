@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { bindAudioUnlock } from "@/lib/speech";
 import { UNITS } from "@/lib/data/units";
 import { useEnglish, levelInfo, dueCards } from "@/lib/store";
 import LearnTab from "./LearnTab";
@@ -35,6 +36,8 @@ export default function AppShell() {
   const streak = useEnglish((s) => s.streakCount);
   const queue = useEnglish((s) => s.queue);
   const cards = useEnglish((s) => s.cards);
+
+  useEffect(() => bindAudioUnlock(), []);
 
   useEffect(() => {
     let alive = true;

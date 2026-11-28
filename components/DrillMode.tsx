@@ -5,6 +5,7 @@ import { DRILL_MAP, PATTERN_DRILLS, type PatternDrill } from "@/lib/data/pattern
 import { diffSpoken } from "@/lib/text";
 import { useEnglish } from "@/lib/store";
 import { useRecognition } from "@/lib/speech";
+import { sfxComplete, sfxCorrect, sfxWrong } from "@/lib/sfx";
 import { Progress, SpeakButton, SpeedToggle } from "./ui";
 
 export default function DrillMode() {
@@ -99,12 +100,18 @@ function DrillRunner({ drillId, onExit }: { drillId: string; onExit: () => void 
     const d = diffSpoken(item.en, text);
     setScore(d.score);
     countSpoken(item.en, d.score);
-    if (d.score >= 60) clearDrillItem(drillId, item.id, d.score);
+    if (d.score >= 60) {
+      clearDrillItem(drillId, item.id, d.score);
+      sfxCorrect();
+    } else {
+      sfxWrong();
+    }
   };
 
   const next = () => {
     if (idx + 1 >= drill.items.length) {
       setDone(true);
+      sfxComplete();
       return;
     }
     setIdx((i) => i + 1);
@@ -124,7 +131,7 @@ function DrillRunner({ drillId, onExit }: { drillId: string; onExit: () => void 
         <div className="card mt-6 w-full max-w-sm space-y-2 p-4 text-left">
           {drill.items.map((it, i) => (
             <div key={it.id} className="flex items-center gap-2 text-[12.5px] font-bold">
-              <span className={cleared.includes(it.id) ? "text-brand-600" : "text-ink/25"}>{cleared.includes(it.id) ? "✅" : "○"}</span>
+              <span className={cleared.includes(it.id) ? "text-ok-600" : "text-ink/25"}>{cleared.includes(it.id) ? "✅" : "○"}</span>
               <span className="flex-1">{it.en}</span>
             </div>
           ))}
@@ -181,7 +188,7 @@ function DrillRunner({ drillId, onExit }: { drillId: string; onExit: () => void 
               <p className="text-[11px] font-black tracking-wide text-ink/35">이렇게 말해 보세요</p>
               <p className="mt-1 text-[22px] font-black leading-snug">{item.ko}</p>
               <div className="mt-3 flex items-center gap-2">
-                <SpeakButton text={item.en} rate={rate} label="정답 듣기" />
+                <SpeakButton text={item.en} rate={rate} label="정답 듣기" prefetch />
                 {!said && <span className="text-[11px] font-bold text-ink/25">먼저 말하고, 정답을 확인하세요</span>}
               </div>
             </div>
@@ -191,7 +198,7 @@ function DrillRunner({ drillId, onExit }: { drillId: string; onExit: () => void 
             <div className="card animate-pop p-4">
               <div className="flex items-center justify-between">
                 <p className="text-[11px] font-black tracking-wide text-ink/40">내 발화 vs 정답</p>
-                <span className={`chip ${(score ?? 0) >= 90 ? "bg-brand-50 text-brand-700" : (score ?? 0) >= 60 ? "bg-sun-50 text-sun-600" : "bg-coral-50 text-coral-600"}`}>
+                <span className={`chip ${(score ?? 0) >= 90 ? "bg-ok-50 text-ok-700" : (score ?? 0) >= 60 ? "bg-sun-50 text-sun-600" : "bg-coral-50 text-coral-600"}`}>
                   일치 {diff.score}%
                 </span>
               </div>
@@ -200,7 +207,7 @@ function DrillRunner({ drillId, onExit }: { drillId: string; onExit: () => void 
                 {diff.target.map((wd, i) => (
                   <span
                     key={i}
-                    className={`rounded-lg px-2 py-1 text-[14px] font-extrabold ${wd.matched ? "bg-brand-100 text-brand-700" : "bg-sun-100 text-sun-600"}`}
+                    className={`rounded-lg px-2 py-1 text-[14px] font-extrabold ${wd.matched ? "bg-ok-100 text-ok-700" : "bg-sun-100 text-sun-600"}`}
                   >
                     {wd.word}
                   </span>

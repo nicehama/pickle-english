@@ -3,7 +3,8 @@
 말해보카(빈칸 어휘·문법 퀴즈, 발음기호, 뉘앙스 해설, SM-2 복습) + 듀오링고(유닛 맵, XP, 스트릭, 콤보, 단어 타일) + 스픽(패턴 집중 스피킹 드릴, 미션 클리어형 롤플레이) + 실전 AI 영어회화(상황별 롤플레이, 실시간 문장 교정, 원어민 대체 표현)를 한 화면에 담은 PC·모바일 겸용 영어 학습 웹앱입니다.
 
 - **배포**: Vercel (`nicehama` 팀) · `main` 푸시 시 자동 재배포
-- **스택**: Next.js 14 App Router · TypeScript · Tailwind CSS · Zustand(persist → localStorage) · Web Speech API(speechSynthesis / SpeechRecognition)
+- **스택**: Next.js 14 App Router · TypeScript · Tailwind CSS · Zustand(persist → localStorage) · 서버 TTS(OpenAI/Google) + Web Speech API(speechSynthesis / SpeechRecognition)
+- **브랜드 컬러**: 쾌적하마 공식 핑크 `#EB2E67` (견적서 로고·합계 바에서 추출, 틴트 `#FDF2F6` / `#FCE6ED` / 보더 `#F9C6D6` / 진한 `#D12257` · `#A81A43`)
 
 ## 화면 구성
 
@@ -24,8 +25,12 @@
 - **한 손 조작**: 확인·다음 액션이 하단 고정(엄지 존), 버튼 최소 44~56px, iOS 안전 영역(`env(safe-area-inset-bottom)`) 대응.
 - **PC 단축키**: `1~4` 보기 선택, `Enter` 확인/다음, `Esc` 닫기.
 
-### 2. 리스닝 · 쉐도잉
-- `speechSynthesis` 0.8x / 1.0x / 1.2x 속도 토글.
+### 2. 리스닝 · 쉐도잉 (소리)
+- **서버 오디오 우선**: `GET /api/tts?text=...&lang=en&speed=1.0` 이 mp3를 돌려주고, 클라이언트는 `HTMLAudioElement`로 재생합니다. iOS Safari에서 `speechSynthesis`가 무음이 되던 문제를 없앴습니다.
+  - 서버는 `OPENAI_API_KEY`가 있으면 OpenAI TTS(`tts-1`, 기본 음성 `nova`), 없거나 실패하면 **Google Translate TTS 오디오를 서버에서 프록시**합니다(긴 문장은 185자 단위로 나눠 받아 mp3를 이어 붙임). 둘 다 실패하면 502 → 클라이언트가 Web Speech API로 폴백.
+  - 클라이언트: 첫 터치에서 무음 WAV로 `Audio` 잠금 해제(iOS 자동재생 정책), 문항이 뜨면 문장 오디오 **미리 받기**, 재생 중 `준비 중 / 재생 중 / 다시` 상태 표시와 오류 안내.
+- 0.8x / 1.0x / 1.2x 속도 토글(`playbackRate`, 피치 유지).
+- 정답·콤보·완료 시 **경량 효과음**(Web Audio, 첫 터치에서 unlock). 퀴즈 상단 🔔/🔕 버튼과 프로필 > 학습 설정에서 음소거.
 - `SpeechRecognition`으로 따라 말하기 → **단어 단위 초록(일치)/주황(누락·오인식)** 채점, 일치율 표시.
 - 마이크·STT 미지원 브라우저에서는 자동으로 **타이핑 폴백**.
 - "오늘 말한 문장 N" 카운터.
@@ -49,6 +54,7 @@
 
 ## AI 연동
 
+- `GET /api/tts` — 문장 mp3 (`text`, `lang`, `speed`, `voice`). 응답 헤더 `x-tts-source: openai|google`
 - `POST /api/chat` — 시나리오 롤플레이 응답 (JSON: `ai`, `ko`)
 - `POST /api/correct` — 문장 교정 (JSON: `original`, `corrected`, `points[]`, `natural`, `naturalNote`)
 - `OPENAI_API_KEY`가 없으면 두 라우트 모두 **키 없이 완성된 스마트 데모 엔진**(시나리오 비트 + 규칙 기반 교정)으로 동작합니다. 키를 넣으면 즉시 실연동(`gpt-4o-mini`, `OPENAI_MODEL`로 변경 가능)되고, 호출 실패 시 데모로 매끄럽게 폴백합니다.

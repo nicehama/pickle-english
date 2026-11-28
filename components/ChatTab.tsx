@@ -6,6 +6,7 @@ import { correctDemo, currentHint, demoReply, type CorrectionResult } from "@/li
 import { matchesAny } from "@/lib/text";
 import { useEnglish, type ChatTurn } from "@/lib/store";
 import { speak, useRecognition } from "@/lib/speech";
+import { sfxComplete, sfxMission } from "@/lib/sfx";
 import { Progress, SpeakButton, SpeedToggle, Toast } from "./ui";
 
 export default function ChatTab() {
@@ -17,7 +18,7 @@ export default function ChatTab() {
   return (
     <div className="space-y-4">
       <div className="card overflow-hidden">
-        <div className="bg-gradient-to-br from-ai-500 to-[#4A25B8] px-5 py-5 text-white">
+        <div className="bg-gradient-to-br from-ai-500 to-[#5E1839] px-5 py-5 text-white">
           <p className="text-[11px] font-black tracking-wide text-white/70">AI ROLEPLAY · MISSION CLEAR</p>
           <h2 className="mt-1 text-xl font-black">미션을 깨며 진짜 대화를 합니다</h2>
           <p className="mt-1 text-[12.5px] font-semibold leading-relaxed text-white/80">
@@ -194,12 +195,14 @@ function ChatRoom({ scenarioId, onExit }: { scenarioId: string; onExit: () => vo
       });
       setPending(false);
 
-      if (settings.autoPlay) speak(reply.ai, settings.rate);
+      if (settings.autoPlay) void speak(reply.ai, settings.rate);
 
       if (nextMissions.length === scenario.missions.length) {
         completeScenario(scenarioId);
+        sfxComplete();
         setToast("🎉 모든 미션 클리어! 시나리오 완료");
       } else if (newly.length) {
+        sfxMission();
         setToast(`✅ 미션 달성: ${newly.map((id) => scenario.missions.find((m) => m.id === id)?.label).join(", ")}`);
       }
     },

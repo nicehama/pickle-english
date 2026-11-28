@@ -28,7 +28,7 @@ export default function LearnTab({ onStartUnit }: { onStartUnit: (unitId: string
   return (
     <div className="space-y-4">
       <div className="card overflow-hidden">
-        <div className="relative bg-gradient-to-br from-brand-500 via-brand-600 to-[#0f6b34] px-5 py-5 text-white">
+        <div className="relative bg-gradient-to-br from-brand-500 via-brand-600 to-[#B8204E] px-5 py-5 text-white">
           <div className="absolute -right-6 -top-8 text-[110px] opacity-15" aria-hidden>
             🦛
           </div>
