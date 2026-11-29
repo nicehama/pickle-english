@@ -15,7 +15,7 @@ BASE = os.environ.get("BASE_URL", "http://localhost:3200")
 OUT = os.environ.get("OUT_DIR", "/workspace/downloads/2026-11-29")
 os.makedirs(OUT, exist_ok=True)
 
-BRAND = "rgb(235, 46, 103)"  # #EB2E67
+BRAND = "rgb(237, 41, 104)"  # #ED2968 (쾌적하마 공식 핑크, nicehama.co.kr CSS)
 logs = []
 tts_calls = []
 result = {}
