@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { useEnglish, levelInfo, totalMastered } from "@/lib/store";
 import { todayKey } from "@/lib/text";
@@ -23,9 +24,11 @@ export default function ProfileTab() {
   return (
     <div className="space-y-4">
       <div className="card overflow-hidden">
-        <div className="bg-gradient-to-br from-ink to-[#3A1B28] px-5 py-6 text-white">
+        <div className="bg-gradient-to-br from-ink to-ink-soft px-5 py-6 text-white">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-white/10 text-3xl">{s.streakCount >= 3 ? "🦛" : "🌱"}</div>
+            <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-white/10">
+              <Image src="/brand/hama-face.png" alt="영어하마 로고" width={64} height={64} className="h-16 w-16" />
+            </div>
             <div className="flex-1">
               <p className="text-[11px] font-bold text-white/50">이수호 님의 학습 프로필</p>
               <p className="text-xl font-black">레벨 {lvl.level} · {s.xp} XP</p>

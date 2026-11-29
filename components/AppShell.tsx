@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { bindAudioUnlock } from "@/lib/speech";
 import { UNITS } from "@/lib/data/units";
@@ -12,6 +13,22 @@ import ProfileTab from "./ProfileTab";
 import Quiz from "./Quiz";
 
 type Tab = "learn" | "chat" | "review" | "words" | "profile";
+
+/** 브랜드 마크 — 쾌적하마 얼굴 로고(공식 CI) */
+function HamaMark({ size, className = "" }: { size: number; className?: string }) {
+  return (
+    <Image
+      src="/brand/hama-face.png"
+      alt=""
+      width={size}
+      height={size}
+      className={`shrink-0 select-none ${className}`}
+      style={{ width: size, height: size }}
+      aria-hidden
+      priority={size >= 40}
+    />
+  );
+}
 
 const TABS: { id: Tab; label: string; icon: string; en: string }[] = [
   { id: "learn", label: "학습", icon: "🗺️", en: "Learn" },
@@ -59,7 +76,9 @@ export default function AppShell() {
   if (!ready) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3">
-        <div className="animate-floaty text-5xl">🦛</div>
+        <div className="animate-floaty">
+          <HamaMark size={64} />
+        </div>
         <p className="text-sm font-black text-ink/40">영어하마 불러오는 중…</p>
       </div>
     );
@@ -81,7 +100,7 @@ export default function AppShell() {
       {/* PC 좌측 내비 */}
       <aside className="fixed left-0 top-0 z-20 hidden h-screen w-64 flex-col border-r border-black/5 bg-white/70 px-4 py-6 backdrop-blur md:flex">
         <div className="flex items-center gap-2 px-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-500 text-xl">🦛</span>
+          <HamaMark size={40} />
           <div>
             <p className="text-[15px] font-black leading-none">영어하마</p>
             <p className="text-[10px] font-bold tracking-[0.08em] text-ink/35">ENGLISH HAMA</p>
@@ -97,7 +116,11 @@ export default function AppShell() {
                 tab === t.id ? "bg-brand-50 text-brand-700" : "text-ink/50 hover:bg-black/[0.03]"
               }`}
             >
-              <span className="text-lg">{t.icon}</span>
+              {t.id === "profile" ? (
+                <HamaMark size={20} className={tab === t.id ? "" : "opacity-60"} />
+              ) : (
+                <span className="text-lg">{t.icon}</span>
+              )}
               <span className="flex-1 text-[13px] font-black">{t.label}</span>
               {t.id === "review" && dueCount > 0 && <span className="chip bg-coral-500 text-white">{dueCount}</span>}
             </button>
@@ -129,7 +152,7 @@ export default function AppShell() {
       {/* 모바일 상단 바 */}
       <header className="sticky top-0 z-20 border-b border-black/5 bg-paper/85 backdrop-blur md:hidden">
         <div className="flex items-center gap-2 px-4 py-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500 text-base">🦛</span>
+          <HamaMark size={30} />
           <p className="flex-1 text-[14px] font-black">영어하마</p>
           <span className="chip bg-coral-50 text-coral-600">🔥 {streak}</span>
           <span className="chip bg-sun-50 text-sun-600">⚡ {xp}</span>
@@ -165,7 +188,11 @@ export default function AppShell() {
             return (
               <button key={t.id} onClick={() => setTab(t.id)} className={`tabbtn ${active ? "tabbtn-active" : ""}`} aria-current={active ? "page" : undefined}>
                 <span className="relative text-[19px] leading-none">
-                  {t.icon}
+                  {t.id === "profile" ? (
+                    <HamaMark size={20} className={active ? "" : "opacity-60"} />
+                  ) : (
+                    t.icon
+                  )}
                   {t.id === "review" && dueCount > 0 && (
                     <span className="absolute -right-2 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-coral-500 px-1 text-[9px] font-black text-white">
                       {dueCount}

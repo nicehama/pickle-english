@@ -4,7 +4,7 @@
 
 - **배포**: Vercel (`nicehama` 팀) · `main` 푸시 시 자동 재배포
 - **스택**: Next.js 14 App Router · TypeScript · Tailwind CSS · Zustand(persist → localStorage) · 서버 TTS(OpenAI/Google) + Web Speech API(speechSynthesis / SpeechRecognition)
-- **브랜드 컬러**: 쾌적하마 공식 핑크 `#EB2E67` (견적서 로고·합계 바에서 추출, 틴트 `#FDF2F6` / `#FCE6ED` / 보더 `#F9C6D6` / 진한 `#D12257` · `#A81A43`)
+- **브랜드 컬러**: 쾌적하마 공식 핑크 `#ED2968` (공식 홈페이지 nicehama.co.kr CSS `rgb(237,41,104)`·로고 PNG 실측 `#ED2968`·2027 소개서 `#EC2968`과 동일, 틴트 `#FDF2F6` / `#FCE6ED` / 보더 `#F9C6D6` / 진한 `#DC1656` · `#B00F43`)
 
 ## 화면 구성
 

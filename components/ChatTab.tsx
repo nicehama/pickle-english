@@ -18,7 +18,7 @@ export default function ChatTab() {
   return (
     <div className="space-y-4">
       <div className="card overflow-hidden">
-        <div className="bg-gradient-to-br from-ai-500 to-[#5E1839] px-5 py-5 text-white">
+        <div className="bg-gradient-to-br from-ai-500 to-ai-700 px-5 py-5 text-white">
           <p className="text-[11px] font-black tracking-wide text-white/70">AI ROLEPLAY · MISSION CLEAR</p>
           <h2 className="mt-1 text-xl font-black">미션을 깨며 진짜 대화를 합니다</h2>
           <p className="mt-1 text-[12.5px] font-semibold leading-relaxed text-white/80">

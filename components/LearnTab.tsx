@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { THEMES, UNITS, type Unit } from "@/lib/data/units";
 import { useEnglish, levelInfo } from "@/lib/store";
@@ -28,9 +29,9 @@ export default function LearnTab({ onStartUnit }: { onStartUnit: (unitId: string
   return (
     <div className="space-y-4">
       <div className="card overflow-hidden">
-        <div className="relative bg-gradient-to-br from-brand-500 via-brand-600 to-[#B8204E] px-5 py-5 text-white">
-          <div className="absolute -right-6 -top-8 text-[110px] opacity-15" aria-hidden>
-            🦛
+        <div className="relative bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 px-5 py-5 text-white">
+          <div className="pointer-events-none absolute -right-5 -top-7" aria-hidden>
+            <Image src="/brand/hama-head.png" alt="" width={128} height={128} className="h-[128px] w-[128px] opacity-20" />
           </div>
           <p className="text-[11px] font-black tracking-wide text-white/70">ENGLISH HAMA · 영어하마</p>
           <h1 className="mt-1 text-[22px] font-black leading-tight">

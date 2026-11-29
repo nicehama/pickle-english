@@ -55,9 +55,10 @@ body {
 }
 
 body {
+  /* 쾌적하마 공식 핑크(#ED2968)에서 뽑은 틴트만 사용 — 보라기 섞인 임의 핑크 금지 */
   background:
-    radial-gradient(1200px 600px at 100% -10%, #fde7ee 0%, transparent 60%),
-    radial-gradient(900px 500px at 0% 0%, #f9e9f3 0%, transparent 55%),
+    radial-gradient(1200px 600px at 100% -10%, #fce6ed 0%, transparent 60%),
+    radial-gradient(900px 500px at 0% 0%, #fdf2f6 0%, transparent 55%),
     #fbf7f8;
   color: #1a1418;
   -webkit-font-smoothing: antialiased;
@@ -71,6 +72,7 @@ body {
 
 ::selection {
   background: #f9c6d6;
+  color: #1a1418;
 }
 
 @layer components {
